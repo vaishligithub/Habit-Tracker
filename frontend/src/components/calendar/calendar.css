@@ -1,0 +1,181 @@
+.calendar-month {
+  margin: 0 0 15px;
+  color: #444359;
+  font: 700 15px Manrope, sans-serif;
+}
+
+.calendar-day.status-complete {
+  background: #edf9f3;
+  border-color: #cceede;
+  color: #21875f;
+}
+
+.calendar-day.status-complete i,
+.legend-complete {
+  background: #24b47e;
+}
+
+.calendar-day.status-partial {
+  background: #fff8e9;
+  border-color: #f6e2b6;
+  color: #ae7813;
+}
+
+.calendar-day.status-partial i,
+.legend-partial {
+  background: #edb33f;
+}
+
+.calendar-day.status-failed {
+  background: #fff0ef;
+  border-color: #f4d0cd;
+  color: #bd5e57;
+}
+
+.calendar-day.status-failed i,
+.legend-failed {
+  background: #df7770;
+}
+
+.calendar-day.status-complete.today,
+.calendar-day.status-partial.today,
+.calendar-day.status-failed.today {
+  box-shadow: inset 0 0 0 1px #8c7ffa;
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 17px;
+  padding: 12px 3px 0;
+  color: #88899a;
+  font-size: 10px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-modal {
+  max-width: 430px;
+}
+
+.status-modal .modal-heading {
+  margin-bottom: 20px;
+}
+
+.status-habit-name {
+  margin: 5px 0 0;
+  color: #9596a8;
+  font-size: 11px;
+}
+
+.status-prompt {
+  margin: 0 0 11px;
+  color: #646478;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-options {
+  display: grid;
+  gap: 9px;
+}
+
+.status-option {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 11px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #eeeff4;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  color: #454458;
+}
+
+.status-option:hover,
+.status-option.selected {
+  background: #faf9ff;
+  border-color: #bcb4ff;
+}
+
+.status-option > span {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.status-option strong {
+  font-size: 12px;
+}
+
+.status-option small {
+  margin-top: 3px;
+  color: #9899a8;
+  font-size: 10px;
+}
+
+.option-complete > span {
+  background: #e8f8f1;
+  color: #21a875;
+}
+
+.option-partial > span {
+  background: #fff5df;
+  color: #d39421;
+}
+
+.option-failed > span {
+  background: #fff0ef;
+  color: #d16e67;
+}
+
+.option-complete.selected {
+  border-color: #9bd9ba;
+  background: #f2fbf6;
+}
+
+.option-partial.selected {
+  border-color: #efd18d;
+  background: #fffbf1;
+}
+
+.option-failed.selected {
+  border-color: #eab0ab;
+  background: #fff7f6;
+}
+
+.status-saving {
+  margin: 11px 0 0;
+  color: #88899a;
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  .calendar-legend {
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-left: 4px;
+  }
+
+  .status-modal {
+    padding: 19px;
+  }
+}

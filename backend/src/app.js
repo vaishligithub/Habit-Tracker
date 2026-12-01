@@ -1,0 +1,23 @@
+import express from "express";
+import cors from "cors";
+import authRoutes from "./routes/auth.js";
+import habitRoutes from "./routes/habit.js";
+import logRoutes from "./routes/log.js";
+import dashboardRoutes from "./routes/dashboard.js";
+import notificationRoutes from "./routes/notification.js";
+import { notFound } from "./middleware/errorHandler.js";
+import errorHandler from "./middleware/errorHandler.js";
+import { env } from "./config/env.js";
+
+const app = express();
+app.use(cors({ origin: env.clientUrl }));
+app.use(express.json({ limit: "20kb" }));
+app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "habitsync-api" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/habits", habitRoutes);
+app.use("/api/logs", logRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;

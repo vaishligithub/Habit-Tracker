@@ -1,0 +1,20 @@
+import { Router } from "express";
+import { createHabit, createInvite, deleteHabit, getHabit, habitMembers, joinHabit, listHabits, updateHabit } from "../controllers/habitController.js";
+import { leaveHabit } from "../controllers/memberController.js";
+import authenticate from "../middleware/auth.js";
+import asyncHandler from "../middleware/asyncHandler.js";
+import { body } from "express-validator";
+import validate from "../middleware/validate.js";
+
+const router = Router();
+router.use(authenticate);
+router.get("/", asyncHandler(listHabits));
+router.post("/", body("title").trim().isLength({ min: 1, max: 80 }), body("frequency").optional().isIn(["daily", "weekly"]), body("color").optional().matches(/^#[0-9a-f]{6}$/i), validate, asyncHandler(createHabit));
+router.post("/join", asyncHandler(joinHabit));
+router.get("/:id", asyncHandler(getHabit));
+router.patch("/:id", asyncHandler(updateHabit));
+router.delete("/:id", asyncHandler(deleteHabit));
+router.post("/:id/invite", asyncHandler(createInvite));
+router.get("/:id/members", asyncHandler(habitMembers));
+router.delete("/:id/members/me", asyncHandler(leaveHabit));
+export default router;
